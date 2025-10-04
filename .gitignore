@@ -89,3 +89,6 @@ fastlane/test_output
 
 iOSInjectionProject/
 PitchPerfect/PitchPerfect/PitchPerfect/.DS_Store
+VirtualTourist/VirtualTourist/VirtualTourist/Assets.xcassets/.DS_Store
+VirtualTourist/VirtualTourist/VirtualTourist/Model/.DS_Store
+VirtualTourist/VirtualTourist/VirtualTourist/Model/Data/.DS_Store

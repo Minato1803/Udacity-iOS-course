@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22154" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="BYZ-38-t0r">
+    <device id="retina5_5" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22130"/>
+        <capability name="Image references" minToolsVersion="12.0"/>
+        <capability name="Map view configurations" minToolsVersion="14.0"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--Travel Locations Map View Controller-->
+        <scene sceneID="tne-QT-ifu">
+            <objects>
+                <viewController id="BYZ-38-t0r" customClass="TravelLocationsMapViewController" customModule="VirtualTourist" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rv6-l5-dK8">
+                                <rect key="frame" x="0.0" y="20" width="414" height="716"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="rv6-l5-dK8" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" id="60u-Oe-V1l"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="bottom" secondItem="rv6-l5-dK8" secondAttribute="bottom" id="VNf-s6-USS"/>
+                            <constraint firstItem="rv6-l5-dK8" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" id="bnQ-co-YSR"/>
+                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="rv6-l5-dK8" secondAttribute="trailing" id="k8Y-II-SCw"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="mapView" destination="rv6-l5-dK8" id="eWA-RR-ZPt"/>
+                        <segue destination="6DS-zb-uhZ" kind="presentation" identifier="openPhotosAlbum" modalPresentationStyle="fullScreen" id="Mf5-kX-l2N"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-348" y="-27"/>
+        </scene>
+        <!--Photo Album View Controller-->
+        <scene sceneID="t3e-my-sVl">
+            <objects>
+                <viewController storyboardIdentifier="PhotoAlbumViewController" id="6DS-zb-uhZ" customClass="PhotoAlbumViewController" customModule="VirtualTourist" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="3Un-3Y-9Aa">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="736"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="DYI-Qh-kUJ">
+                                <rect key="frame" x="0.0" y="44" width="414" height="250"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="250" id="03A-FK-zPa"/>
+                                </constraints>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" dataMode="prototypes" id="95e-2p-ZvG">
+                                <rect key="frame" x="0.0" y="294" width="414" height="442"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="cx4-Qq-uMT">
+                                    <size key="itemSize" width="128" height="128"/>
+                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
+                                </collectionViewFlowLayout>
+                                <cells>
+                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleAspectFit" reuseIdentifier="PhotoCollectionViewCell" id="uDj-uo-c8v" customClass="PhotoAlbumViewCell" customModule="VirtualTourist" customModuleProvider="target">
+                                        <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO">
+                                            <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" adjustsImageSizeForAccessibilityContentSizeCategory="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jyy-1p-VLF">
+                                                    <rect key="frame" x="0.0" y="0.0" width="128" height="128"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="width" constant="128" id="3kx-to-lFm"/>
+                                                        <constraint firstAttribute="height" constant="128" id="73z-fu-D0Q"/>
+                                                    </constraints>
+                                                    <imageReference key="image" image="photo" catalog="system" symbolScale="default"/>
+                                                </imageView>
+                                            </subviews>
+                                        </view>
+                                        <constraints>
+                                            <constraint firstItem="jyy-1p-VLF" firstAttribute="top" secondItem="uDj-uo-c8v" secondAttribute="top" id="8dL-tX-N5A"/>
+                                            <constraint firstAttribute="bottom" secondItem="jyy-1p-VLF" secondAttribute="bottom" id="Kjp-iz-vTd"/>
+                                            <constraint firstItem="jyy-1p-VLF" firstAttribute="leading" secondItem="uDj-uo-c8v" secondAttribute="leading" id="kHk-8C-D0d"/>
+                                            <constraint firstItem="jyy-1p-VLF" firstAttribute="centerX" secondItem="uDj-uo-c8v" secondAttribute="centerX" id="lkA-iw-gKB"/>
+                                            <constraint firstItem="jyy-1p-VLF" firstAttribute="centerY" secondItem="uDj-uo-c8v" secondAttribute="centerY" id="rFr-Me-lyL"/>
+                                            <constraint firstAttribute="trailing" secondItem="jyy-1p-VLF" secondAttribute="trailing" id="zRe-LY-Awe"/>
+                                        </constraints>
+                                        <size key="customSize" width="128" height="128"/>
+                                        <connections>
+                                            <outlet property="PhotoAlbumViewCell" destination="jyy-1p-VLF" id="elf-IG-7ze"/>
+                                        </connections>
+                                    </collectionViewCell>
+                                </cells>
+                                <connections>
+                                    <outlet property="dataSource" destination="6DS-zb-uhZ" id="Whd-Qc-Hqc"/>
+                                    <outlet property="delegate" destination="6DS-zb-uhZ" id="coI-9a-GaO"/>
+                                </connections>
+                            </collectionView>
+                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="eq7-qy-A9t" userLabel="TopToolbar">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="44" id="lgD-cU-9xq"/>
+                                </constraints>
+                                <items>
+                                    <barButtonItem image="chevron.backward" catalog="system" id="mJa-M2-AhD">
+                                        <connections>
+                                            <action selector="onBackPress:" destination="6DS-zb-uhZ" id="gjp-Da-TIc"/>
+                                        </connections>
+                                    </barButtonItem>
+                                </items>
+                            </toolbar>
+                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="K5s-o0-Zzy" userLabel="BottomToolbar">
+                                <rect key="frame" x="0.0" y="692" width="414" height="44"/>
+                                <items>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="RBQ-PB-JIM"/>
+                                    <barButtonItem title="New Collection" id="fj6-Is-qA3">
+                                        <connections>
+                                            <action selector="getNewCollection:" destination="6DS-zb-uhZ" id="Kkd-2s-7xG"/>
+                                        </connections>
+                                    </barButtonItem>
+                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="ZlE-lD-cAa"/>
+                                </items>
+                            </toolbar>
+                            <activityIndicatorView hidden="YES" opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" hidesWhenStopped="YES" style="large" translatesAutoresizingMaskIntoConstraints="NO" id="0gq-kL-295">
+                                <rect key="frame" x="188.66666666666666" y="349.66666666666669" width="37" height="37"/>
+                            </activityIndicatorView>
+                            <label hidden="YES" opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="No Images Available" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="h3o-Az-6YB">
+                                <rect key="frame" x="98.333333333333329" y="353" width="217.33333333333337" height="30"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="25"/>
+                                <color key="textColor" systemColor="systemRedColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="yE4-9l-HTz"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="h3o-Az-6YB" firstAttribute="centerX" secondItem="3Un-3Y-9Aa" secondAttribute="centerX" id="7zu-50-GJO"/>
+                            <constraint firstItem="eq7-qy-A9t" firstAttribute="top" secondItem="yE4-9l-HTz" secondAttribute="top" id="8bv-xP-qGS"/>
+                            <constraint firstItem="95e-2p-ZvG" firstAttribute="top" secondItem="DYI-Qh-kUJ" secondAttribute="bottom" id="8jw-vD-pdE"/>
+                            <constraint firstItem="95e-2p-ZvG" firstAttribute="leading" secondItem="3Un-3Y-9Aa" secondAttribute="leading" id="F2u-zU-cDp"/>
+                            <constraint firstItem="95e-2p-ZvG" firstAttribute="bottom" secondItem="yE4-9l-HTz" secondAttribute="bottom" id="GiT-rv-8Bv"/>
+                            <constraint firstItem="0gq-kL-295" firstAttribute="centerX" secondItem="3Un-3Y-9Aa" secondAttribute="centerX" id="Hec-Rn-OVA"/>
+                            <constraint firstItem="eq7-qy-A9t" firstAttribute="trailing" secondItem="yE4-9l-HTz" secondAttribute="trailing" id="JjD-7d-76o"/>
+                            <constraint firstItem="0gq-kL-295" firstAttribute="centerY" secondItem="3Un-3Y-9Aa" secondAttribute="centerY" id="Ruh-S4-Kw3"/>
+                            <constraint firstItem="yE4-9l-HTz" firstAttribute="trailing" secondItem="DYI-Qh-kUJ" secondAttribute="trailing" id="S0w-Ba-cgy"/>
+                            <constraint firstItem="eq7-qy-A9t" firstAttribute="leading" secondItem="yE4-9l-HTz" secondAttribute="leading" id="XvJ-S5-CFh"/>
+                            <constraint firstItem="K5s-o0-Zzy" firstAttribute="trailing" secondItem="yE4-9l-HTz" secondAttribute="trailing" id="ijS-AT-Dpw"/>
+                            <constraint firstAttribute="trailing" secondItem="95e-2p-ZvG" secondAttribute="trailing" id="jIq-I9-xtJ"/>
+                            <constraint firstItem="DYI-Qh-kUJ" firstAttribute="top" secondItem="eq7-qy-A9t" secondAttribute="bottom" id="nqf-TY-mvT"/>
+                            <constraint firstItem="DYI-Qh-kUJ" firstAttribute="leading" secondItem="yE4-9l-HTz" secondAttribute="leading" id="ozV-hs-teQ"/>
+                            <constraint firstItem="K5s-o0-Zzy" firstAttribute="bottom" secondItem="yE4-9l-HTz" secondAttribute="bottom" id="vrh-2T-beL"/>
+                            <constraint firstItem="K5s-o0-Zzy" firstAttribute="leading" secondItem="yE4-9l-HTz" secondAttribute="leading" id="z4n-SJ-MGj"/>
+                            <constraint firstItem="h3o-Az-6YB" firstAttribute="centerY" secondItem="3Un-3Y-9Aa" secondAttribute="centerY" id="zOS-ru-UKN"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="JZs-cM-BoR"/>
+                    <connections>
+                        <outlet property="activityIndicator" destination="0gq-kL-295" id="hhC-iX-mLc"/>
+                        <outlet property="backButton" destination="mJa-M2-AhD" id="5JE-ce-Nc4"/>
+                        <outlet property="collectionView" destination="95e-2p-ZvG" id="1Au-u3-OVx"/>
+                        <outlet property="flowLayout" destination="cx4-Qq-uMT" id="NmM-pZ-GHA"/>
+                        <outlet property="mapView" destination="DYI-Qh-kUJ" id="SWV-o4-Jch"/>
+                        <outlet property="newCollectionButton" destination="fj6-Is-qA3" id="26R-GJ-zVo"/>
+                        <outlet property="noImagesLabel" destination="h3o-Az-6YB" id="VhT-Ed-kR8"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="dxG-qQ-3gE" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="471.01449275362324" y="-28.532608695652176"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="chevron.backward" catalog="system" width="97" height="128"/>
+        <image name="photo" catalog="system" width="128" height="93"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemRedColor">
+            <color red="1" green="0.23137254900000001" blue="0.18823529410000001" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
